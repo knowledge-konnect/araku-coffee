@@ -11,15 +11,13 @@ npm i
 npm run dev
 ```
 
-## Deploy to Cloudflare Workers
+## Deploy to Cloudflare Pages
 
-The production build uses Nitro's Cloudflare Workers preset and writes the Worker and static assets to `.output`.
+The production build prerenders the storefront into static files in `dist`, which can be served by Cloudflare Pages.
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the environment used to build. In the Cloudflare Worker settings, add the runtime variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Add `SUPABASE_SERVICE_ROLE_KEY` as a Worker secret only if the related server feature is enabled. Keep secret values out of the repository.
+In Cloudflare Pages, use the React (Vite) framework preset, build command `npm run build`, and build output directory `dist`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as build environment variables.
 
 ```sh
-npm run cloudflare:dev
-npm run cloudflare:deploy
+npm run build
+npm run preview
 ```
-
-These commands build the app first, then run Wrangler against the generated `.output/server/wrangler.json` configuration. Authenticate Wrangler with `npx wrangler login` before deploying.
