@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep route definitions in TanStack Start's file-based `src/routes`; the homepage stays in `src/routes/index.tsx` to preserve the starter's root route.
+- Keep semantic color tokens and shared visual styles in `src/styles.css` so customer pages use one palette.
