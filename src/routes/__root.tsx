@@ -8,10 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CartProvider, SiteFrame } from "@/components/storefront";
 
 function NotFoundComponent() {
   return (
@@ -38,9 +38,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -81,20 +78,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Araku Coffee | Coffee from Araku Valley" },
+      { title: "VANAM COFFEE CO. | Premium Coffee from Araku Valley" },
       {
         name: "description",
-        content: "Discover coffee from Araku Valley, Andhra Pradesh.",
+        content: "Premium Coffee from Araku Valley, Andhra Pradesh.",
       },
-      { name: "author", content: "Araku Coffee" },
-      { property: "og:title", content: "Araku Coffee | Coffee from Araku Valley" },
+      { name: "author", content: "VANAM COFFEE CO." },
+      { property: "og:site_name", content: "VANAM COFFEE CO." },
+      { property: "og:title", content: "VANAM COFFEE CO. | Premium Coffee from Araku Valley" },
       {
         property: "og:description",
-        content: "Discover coffee from Araku Valley, Andhra Pradesh.",
+        content: "Premium Coffee from Araku Valley, Andhra Pradesh.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "VANAM COFFEE CO. | Premium Coffee from Araku Valley" },
+      {
+        name: "twitter:description",
+        content: "Premium Coffee from Araku Valley, Andhra Pradesh.",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -107,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg?v=2", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -136,7 +138,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <CartProvider>
+        <SiteFrame>
+          <Outlet />
+        </SiteFrame>
+      </CartProvider>
     </QueryClientProvider>
   );
 }

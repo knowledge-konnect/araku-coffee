@@ -1,17 +1,5 @@
 # Araku Coffee
 
-start. don't implemet unncessarythings
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/11a1ff4d-9e27-4ad8-9b42-0da99bacaa49).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
 
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
@@ -22,3 +10,16 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to Cloudflare Workers
+
+The production build uses Nitro's Cloudflare Workers preset and writes the Worker and static assets to `.output`.
+
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the environment used to build. In the Cloudflare Worker settings, add the runtime variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Add `SUPABASE_SERVICE_ROLE_KEY` as a Worker secret only if the related server feature is enabled. Keep secret values out of the repository.
+
+```sh
+npm run cloudflare:dev
+npm run cloudflare:deploy
+```
+
+These commands build the app first, then run Wrangler against the generated `.output/server/wrangler.json` configuration. Authenticate Wrangler with `npx wrangler login` before deploying.
